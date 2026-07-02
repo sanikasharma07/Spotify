@@ -1,0 +1,204 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+body {
+    background-color: #121212;
+    color: white;
+    /* NEW: Prevents songs from hiding behind the fixed bottom player */
+    padding-bottom: 150px; 
+}
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+nav {
+    font-family: 'Roboto', sans-serif;  
+}
+
+nav ul {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    background-color: rgb(54, 50, 50);
+    height: 60px;
+}
+
+.image {
+    height: 40px;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+nav ul li {
+    padding: 10px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    font-weight: bolder;
+    font-size: 1.3rem;
+}
+
+.container {
+    min-height: 65vh;
+    font-family: 'Roboto', sans-serif;
+    display: flex;
+    flex-direction: column;
+    background-color: rgb(54, 50, 50);
+    width: 80%;
+    margin: 20px auto;
+    padding: 20px;
+    border-radius: 10px;
+    border: 2px solid rgb(54, 50, 50);
+    background-image: url('bg.jpg');
+    background-position: center;
+    background-size: cover; 
+}
+
+.bottom {
+    position: fixed; /* CHANGED: Glues it to the screen */
+    width: 100%;     /* CHANGED: Stretches it all the way across */
+    left: 0;         /* CHANGED: Starts exactly at the left edge */
+    bottom: 0;       /* CHANGED: Touches the exact bottom edge */
+    height: 130px;
+    background-color: rgb(54, 50, 50);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;     /* Keeps it floating above the scrolling songs */
+}
+
+#myprogressbar {
+    width: 80vw;
+    margin-top: 25px;
+    cursor: pointer;
+}
+
+.icons {
+    margin-top: 20px;
+}
+
+.icons i {
+    cursor: pointer !important;
+}
+
+#masterplay {
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+
+.songItem img {
+    width: 43px;
+    margin: 0 20px;
+    border-radius: 34px;
+}
+
+.songItem {
+    height: 50px;
+    width: 100%; 
+    margin: 12px 0;
+    border-radius: 34px;
+    background-color: rgb(54, 50, 50);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.timestamp {
+    margin: 23px;
+    cursor: pointer;
+}
+
+.songinfo {
+    align-self: flex-start;
+    margin-left: 10vw;
+    font-family: 'Roboto', sans-serif;
+}
+
+.songinfo img {
+    opacity: 0;
+    transition: opacity 0.4s ease-in;
+}
+
+#previous, #next {
+    cursor: pointer;
+}
+
+/* =========================================
+   RESPONSIVE MEDIA QUERIES
+   ========================================= */
+
+/* For Tablets and smaller laptops */
+@media screen and (max-width: 768px) {
+    .container {
+        width: 90%;
+        padding: 15px;
+    }
+    
+    .songItem {
+        font-size: 1rem; /* Font size bumped back up */
+    }
+    
+    .songItem img {
+        width: 35px;
+        margin: 0 10px;
+    }
+    
+    .timestamp {
+        margin: 15px;
+    }
+    
+    .songinfo {
+        margin-left: 5vw;
+    }
+}
+
+/* For Mobile Phones */
+@media screen and (max-width: 480px) {
+    /* The nav bar will now naturally stay on the left! */
+    
+    .brand {
+        font-size: 1.2rem;
+    }
+    
+    .container {
+        width: 95%;
+        margin: 10px auto;
+        padding: 10px;
+    }
+
+    .songlist h1 {
+        font-size: 1.5rem;
+        text-align: center;
+    }
+
+    .songItem {
+        font-size: 0.9rem; /* Font size bumped back up */
+        padding: 5px 0;
+    }
+    
+    .songItem span {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 160px; 
+    }
+
+    .songItem img {
+        width: 30px;
+        margin: 0 8px;
+    }
+
+    .timestamp {
+        margin: 5px;
+    }
+    
+    #myprogressbar {
+        width: 90vw;
+    }
+}
